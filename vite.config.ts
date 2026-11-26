@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'logo.svg'],
       manifest: {
-        name: 'Jejak — Planner Rute Lari & Hiking',
+        name: 'Jejak — Running & Hiking Route Planner',
         short_name: 'Jejak',
-        description: 'Rencanakan rute lari dan hiking dengan elevasi, pace, GPX, dan GPS live.',
+        description: 'Plan running and hiking routes with elevation, pace, GPX and live GPS.',
         theme_color: '#0a0a0a',
         background_color: '#ffffff',
         display: 'standalone',

@@ -22,7 +22,7 @@ export interface StravaAuth {
 
 export class RateLimitError extends Error {
   constructor() {
-    super('Batas permintaan Strava tercapai, dilanjutkan nanti')
+    super('Strava rate limit hit, will continue later')
   }
 }
 
@@ -83,13 +83,13 @@ interface TokenRes {
 
 async function requestToken(params: Record<string, string>): Promise<TokenRes> {
   const a = loadAuth()
-  if (!a) throw new Error('Kredensial Strava belum diisi')
+  if (!a) throw new Error('Strava credentials missing')
   const res = await fetch('https://www.strava.com/oauth/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ client_id: a.clientId, client_secret: a.clientSecret, ...params }),
   })
-  if (!res.ok) throw new Error(`Login Strava gagal (${res.status})`)
+  if (!res.ok) throw new Error(`Strava login failed (${res.status})`)
   return res.json()
 }
 
@@ -101,7 +101,7 @@ export async function exchangeCode(code: string) {
 
 async function getToken() {
   const a = loadAuth()
-  if (!a?.refreshToken) throw new Error('Strava belum terhubung')
+  if (!a?.refreshToken) throw new Error('Strava not connected')
   if (a.accessToken && a.expiresAt! - 60 > Date.now() / 1000) return a.accessToken
   const t = await requestToken({ refresh_token: a.refreshToken, grant_type: 'refresh_token' })
   patchAuth({ accessToken: t.access_token, refreshToken: t.refresh_token, expiresAt: t.expires_at })
@@ -111,7 +111,7 @@ async function getToken() {
 async function get<T>(path: string): Promise<T> {
   const res = await fetch(API + path, { headers: { Authorization: `Bearer ${await getToken()}` } })
   if (res.status === 429) throw new RateLimitError()
-  if (res.status === 401) throw new Error('Izin Strava ditolak, hubungkan ulang')
+  if (res.status === 401) throw new Error('Strava access denied, please reconnect')
   if (!res.ok) throw new Error(`Strava error ${res.status}`)
   return res.json()
 }

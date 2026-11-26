@@ -77,7 +77,7 @@ Jejak can't talk to Huawei Health directly. Huawei's Health Kit needs developer 
 
 1. In Huawei Health, link your Strava account (it's in the data sharing settings under **Me**).
 2. Go to [strava.com/settings/api](https://www.strava.com/settings/api) and create an app. Set **Authorization Callback Domain** to `localhost`. Upload any icon, otherwise Strava won't show the keys.
-3. In Jejak, open the dashboard, tap **Ambil lari dari Huawei Health (via Strava)**, and paste your Client ID and Client Secret.
+3. In Jejak, open the dashboard, tap **Import runs from Huawei Health (via Strava)**, and paste your Client ID and Client Secret.
 4. Log in to Strava and allow access. Your runs from the last 30 days come in right away.
 
 Your keys and tokens are only stored on your device.

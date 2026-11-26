@@ -29,10 +29,10 @@ export function basemapStyle(b: Basemap): string | StyleSpecification {
 }
 
 export const BASEMAPS: { id: Basemap; label: string }[] = [
-  { id: 'streets', label: 'Jalan' },
+  { id: 'streets', label: 'Streets' },
   { id: 'topo', label: 'Topo' },
-  { id: 'satellite', label: 'Satelit' },
-  { id: 'dark', label: 'Gelap' },
+  { id: 'satellite', label: 'Satellite' },
+  { id: 'dark', label: 'Dark' },
 ]
 
 export const DEM_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'

@@ -47,11 +47,11 @@ export default function SearchBox() {
           onChange={(e) => setQ(e.target.value)}
           onFocus={() => results.length && setOpen(true)}
           onKeyDown={(e) => e.key === 'Enter' && results[0] && go(results[0])}
-          placeholder="Cari tempat, gunung, taman…"
+          placeholder="Search places, mountains, parks…"
           className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-slate-400"
         />
         {q && (
-          <button onClick={() => (setQ(''), setResults([]))} aria-label="Hapus pencarian" className="text-slate-400">
+          <button onClick={() => (setQ(''), setResults([]))} aria-label="Clear search" className="text-slate-400">
             <X size={18} />
           </button>
         )}

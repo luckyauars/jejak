@@ -7,10 +7,10 @@ export default function NavTabs() {
   const view = useUi((s) => s.view)
   const setView = useUi((s) => s.setView)
   const tabs = [
-    { id: 'home' as const, label: 'Beranda', icon: House },
-    { id: 'plan' as const, label: 'Rencana', icon: MapIcon },
-    { id: 'record' as const, label: 'Rekam', icon: Circle },
-    { id: 'history' as const, label: 'Aktivitas', icon: BarChart3 },
+    { id: 'home' as const, label: 'Home', icon: House },
+    { id: 'plan' as const, label: 'Plan', icon: MapIcon },
+    { id: 'record' as const, label: 'Record', icon: Circle },
+    { id: 'history' as const, label: 'Activities', icon: BarChart3 },
   ]
   return (
     <nav className="glass flex h-12 shrink-0 items-center gap-0.5 rounded-2xl p-1">
@@ -47,7 +47,7 @@ export function RecordingPill() {
       className="fixed bottom-[calc(var(--sheet-h,0px)+12px)] left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-sm font-bold text-white shadow-xl md:bottom-6"
     >
       <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-white" />
-      {status === 'paused' ? 'Dijeda' : 'Merekam'} · {km(distance)} km
+      {status === 'paused' ? 'Paused' : 'Recording'} · {km(distance)} km
     </button>
   )
 }

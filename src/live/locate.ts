@@ -6,7 +6,7 @@ let marker: maplibregl.Marker | null = null
 
 export function locateOnce() {
   if (!navigator.geolocation) {
-    useRoute.getState().showToast('Perangkat tidak mendukung GPS')
+    useRoute.getState().showToast('This device has no GPS')
     return
   }
   navigator.geolocation.getCurrentPosition(
@@ -22,7 +22,7 @@ export function locateOnce() {
       marker.setLngLat(ll).addTo(map)
       map.flyTo({ center: ll, zoom: Math.max(map.getZoom(), 15) })
     },
-    (err) => useRoute.getState().showToast(err.code === 1 ? 'Izin lokasi ditolak' : 'Lokasi tidak tersedia'),
+    (err) => useRoute.getState().showToast(err.code === 1 ? 'Location permission denied' : 'Location unavailable'),
     { enableHighAccuracy: true, timeout: 15000 },
   )
 }

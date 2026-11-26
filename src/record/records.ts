@@ -19,8 +19,8 @@ export function personalRecords(ws: Workout[]) {
       const t = w.best[m]
       if (t != null && (!best[m] || t < best[m].value)) best[m] = { label, value: t, workoutId: w.id, date: w.startedAt }
     }
-    if (!longest || w.distance > longest.value) longest = { label: 'Terjauh', value: w.distance, workoutId: w.id, date: w.startedAt }
-    if (!climb || w.ascent > climb.value) climb = { label: 'Tanjakan terbanyak', value: w.ascent, workoutId: w.id, date: w.startedAt }
+    if (!longest || w.distance > longest.value) longest = { label: 'Longest', value: w.distance, workoutId: w.id, date: w.startedAt }
+    if (!climb || w.ascent > climb.value) climb = { label: 'Most climb', value: w.ascent, workoutId: w.id, date: w.startedAt }
   }
   return { best, longest, climb }
 }

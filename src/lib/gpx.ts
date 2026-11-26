@@ -38,7 +38,7 @@ export function downloadFile(filename: string, content: string, type = 'applicat
 }
 
 export function safeFilename(name: string) {
-  return (name.trim() || 'rute').replace(/[^\p{L}\p{N}\-_ ]/gu, '').replace(/\s+/g, '-').toLowerCase()
+  return (name.trim() || 'route').replace(/[^\p{L}\p{N}\-_ ]/gu, '').replace(/\s+/g, '-').toLowerCase()
 }
 
 /** Parse GPX / KML / GeoJSON into an editable route. */
@@ -63,7 +63,7 @@ export async function importRouteFile(file: File): Promise<RouteData> {
     if (parts.length && f.properties?.name) name = String(f.properties.name)
     for (const part of parts) for (const c of part) line.push([c[0], c[1], c.length > 2 && c[2] != null ? c[2] : null])
   }
-  if (line.length < 2) throw new Error('File tidak berisi jalur/track')
+  if (line.length < 2) throw new Error('No track found in this file')
   return lineToRoute(line, name)
 }
 

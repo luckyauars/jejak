@@ -12,8 +12,8 @@ import PaceInput from './PaceInput'
 import type { Activity } from '../types'
 
 const ACTIVITIES: { id: Activity; label: string; icon: typeof Footprints; hint: string }[] = [
-  { id: 'run', label: 'Lari', icon: Footprints, hint: 'Jalan & trotoar' },
-  { id: 'trail', label: 'Trail / Hiking', icon: Mountain, hint: 'Jalur setapak & gunung' },
+  { id: 'run', label: 'Run', icon: Footprints, hint: 'Roads & sidewalks' },
+  { id: 'trail', label: 'Trail / Hiking', icon: Mountain, hint: 'Footpaths & mountains' },
 ]
 
 export default function PlannerPanel() {
@@ -39,10 +39,10 @@ export default function PlannerPanel() {
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Nama rute…"
+          placeholder="Route name…"
           className="min-w-0 flex-1 rounded-lg bg-transparent px-1 py-1 text-lg font-bold outline-none placeholder:text-slate-400 focus:bg-slate-100 dark:focus:bg-slate-800"
         />
-        {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" aria-label="Memuat rute" />}
+        {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" aria-label="Routing" />}
       </div>
 
       <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 p-0.5 dark:border-slate-800">
@@ -89,26 +89,26 @@ export default function PlannerPanel() {
 
       <div className="grid grid-cols-3 gap-2">
         <button className="btn-primary" onClick={saveCurrent} disabled={!has}>
-          <Save size={16} /> Simpan
+          <Save size={16} /> Save
         </button>
         <button className="btn-ghost" onClick={exportGpx} disabled={!has}>
           <Download size={16} /> GPX
         </button>
         <button className="btn-ghost" onClick={shareCurrent} disabled={!has}>
-          <Share2 size={16} /> Bagikan
+          <Share2 size={16} /> Share
         </button>
         <button className="btn-ghost" onClick={() => setPanel('saved')}>
-          <FolderOpen size={16} /> Rute saya
+          <FolderOpen size={16} /> My routes
         </button>
         <button className="btn-ghost" onClick={() => fileRef.current?.click()}>
-          <Upload size={16} /> Impor
+          <Upload size={16} /> Import
         </button>
         <button
           className="btn-ghost text-red-600 dark:text-red-400"
-          onClick={() => count && confirm('Hapus rute ini dari peta?') && clear()}
+          onClick={() => count && confirm('Clear this route from the map?') && clear()}
           disabled={!count}
         >
-          <Trash2 size={16} /> Hapus
+          <Trash2 size={16} /> Clear
         </button>
       </div>
       <input
@@ -125,9 +125,8 @@ export default function PlannerPanel() {
 
       {!has && (
         <p className="border-l-2 border-brand-600 pl-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-          <b>Cara pakai:</b> tap peta untuk menambah titik — rute otomatis mengikuti jalan/jalur. Geser titik untuk mengubah, tap garis
-          rute untuk menyisipkan titik, tap titik untuk menghapus. Tombol di kanan: loop ke start, pulang-pergi, balik arah, dan mode
-          olahraga GPS.
+          <b>How it works:</b> tap the map to add points, the route follows roads and trails. Drag a point to move it, tap the line to
+          insert a point, tap a point to remove it. The buttons on the right do loop to start, out and back, reverse, and GPS recording.
         </p>
       )}
     </div>

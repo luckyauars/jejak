@@ -25,32 +25,32 @@ export default function Toolbar() {
         </Btn>
       </div>
       <div className="glass flex flex-col rounded-2xl p-1">
-        <Btn onClick={() => r.setSnap(!r.snap)} title={r.snap ? 'Ikuti jalan/jalur: AKTIF' : 'Garis lurus (freehand)'} on={r.snap}>
+        <Btn onClick={() => r.setSnap(!r.snap)} title={r.snap ? 'Follow roads: ON' : 'Straight lines (freehand)'} on={r.snap}>
           {r.snap ? <Route size={20} /> : <Spline size={20} />}
         </Btn>
-        <Btn onClick={r.loopToStart} title="Loop kembali ke start" disabled={!has}>
+        <Btn onClick={r.loopToStart} title="Loop back to start" disabled={!has}>
           <Repeat size={20} />
         </Btn>
-        <Btn onClick={r.outAndBack} title="Pulang-pergi (out & back)" disabled={!has}>
+        <Btn onClick={r.outAndBack} title="Out and back" disabled={!has}>
           <ArrowLeftRight size={20} />
         </Btn>
-        <Btn onClick={r.reverse} title="Balik arah rute" disabled={!has}>
+        <Btn onClick={r.reverse} title="Reverse route" disabled={!has}>
           <ArrowDownUp size={20} />
         </Btn>
       </div>
       <div className="glass flex flex-col rounded-2xl p-1">
-        <Btn onClick={() => ui.setPanel(ui.panel === 'layers' ? null : 'layers')} title="Layer peta" on={ui.panel === 'layers'}>
+        <Btn onClick={() => ui.setPanel(ui.panel === 'layers' ? null : 'layers')} title="Map layers" on={ui.panel === 'layers'}>
           <Layers size={20} />
         </Btn>
-        <Btn onClick={locateOnce} title="Lokasi saya">
+        <Btn onClick={locateOnce} title="My location">
           <LocateFixed size={20} />
         </Btn>
       </div>
       <button
         className="flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-brand-600 text-white shadow-lg transition active:scale-95"
         onClick={() => ui.setView('record')}
-        title="Rekam aktivitas"
-        aria-label="Rekam aktivitas"
+        title="Record activity"
+        aria-label="Record activity"
       >
         <Navigation size={22} />
       </button>

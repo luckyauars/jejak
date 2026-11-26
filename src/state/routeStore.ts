@@ -89,7 +89,7 @@ export const useRoute = create<RouteState>((set, get) => {
           } catch {
             const coords = await addElevation(densify(a, b))
             patchSegment(id, { coords, loading: false, failed: true })
-            get().showToast('Jalur tidak ditemukan — segmen memakai garis lurus')
+            get().showToast('No path found, using a straight line')
           }
         } else {
           patchSegment(id, { coords: await addElevation(densify(a, b)), loading: false })

@@ -91,7 +91,7 @@ export default function ElevationChart({ stats, height = 140, progress = null, c
   if (!stats.hasElevation || !geo) {
     return (
       <div ref={wrap} style={{ height }} className="flex items-center justify-center rounded-xl border border-dashed border-slate-300 text-xs text-slate-400 dark:border-slate-700">
-        {stats.points.length < 2 ? 'Tap peta untuk mulai membuat rute' : 'Memuat elevasi…'}
+        {stats.points.length < 2 ? 'Tap the map to start a route' : 'Loading elevation…'}
       </div>
     )
   }

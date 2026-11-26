@@ -12,7 +12,7 @@ export default function LayersMenu() {
   )
   return (
     <div className="glass absolute right-[4.25rem] top-[7.5rem] z-20 w-60 rounded-2xl p-3">
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Peta dasar</div>
+      <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Basemap</div>
       <div className="grid grid-cols-2 gap-1.5">
         {BASEMAPS.map((b) => (
           <button
@@ -28,8 +28,8 @@ export default function LayersMenu() {
       </div>
       <div className="mt-3 border-t border-slate-200 pt-2 dark:border-slate-700">
         <Toggle k="terrain3d" label="Terrain 3D" />
-        <Toggle k="hillshade" label="Bayangan bukit" />
-        <Toggle k="gradeColors" label="Warna tanjakan" />
+        <Toggle k="hillshade" label="Hillshade" />
+        <Toggle k="gradeColors" label="Grade colors" />
       </div>
     </div>
   )

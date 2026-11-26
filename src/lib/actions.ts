@@ -13,7 +13,7 @@ const current = (): RouteData => {
 
 const defaultName = () => {
   const s = useRoute.getState()
-  return s.name.trim() || `${s.activity === 'run' ? 'Lari' : 'Trail'} ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}`
+  return s.name.trim() || `${s.activity === 'run' ? 'Run' : 'Trail'} ${new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short' })}`
 }
 
 export async function saveCurrent() {
@@ -37,7 +37,7 @@ export async function saveCurrent() {
     const id = await db.routes.add({ ...rec, createdAt: now })
     s.setSavedId(id as number)
   }
-  s.showToast(`Tersimpan: ${name}`)
+  s.showToast(`Saved: ${name}`)
 }
 
 export function exportGpx() {
@@ -53,9 +53,9 @@ export async function importFile(file: File) {
   try {
     const route = await importRouteFile(file)
     openRoute(route)
-    s.showToast(`Diimpor: ${route.name}`)
+    s.showToast(`Imported: ${route.name}`)
   } catch (e) {
-    s.showToast(e instanceof Error ? e.message : 'Gagal membaca file')
+    s.showToast(e instanceof Error ? e.message : 'Could not read the file')
   }
 }
 
@@ -69,9 +69,9 @@ export async function shareCurrent() {
       return
     }
     await navigator.clipboard.writeText(url)
-    s.showToast('Link rute disalin ke clipboard')
+    s.showToast('Route link copied')
   } catch {
-    window.prompt('Salin link rute:', url)
+    window.prompt('Copy the route link:', url)
   }
 }
 

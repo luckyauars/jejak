@@ -27,8 +27,8 @@ export default function SavedRoutes() {
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/40 md:items-center" onClick={close}>
       <div className="glass flex max-h-[85vh] w-full max-w-lg flex-col rounded-t-3xl md:rounded-3xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center gap-2 p-4 pb-2">
-          <h2 className="flex-1 text-lg font-bold">Rute saya ({routes.length})</h2>
-          <button className="icon-btn" onClick={close} aria-label="Tutup">
+          <h2 className="flex-1 text-lg font-bold">My routes ({routes.length})</h2>
+          <button className="icon-btn" onClick={close} aria-label="Close">
             <X size={20} />
           </button>
         </div>
@@ -49,15 +49,15 @@ export default function SavedRoutes() {
                     <span className="min-w-0">
                       <span className="block truncate font-semibold">{r.name}</span>
                       <span className="block text-xs text-slate-500">
-                        {formatDistance(r.distance)} · ↑{Math.round(r.ascent)} m · {new Date(r.updatedAt).toLocaleDateString('id-ID')}
+                        {formatDistance(r.distance)} · ↑{Math.round(r.ascent)} m · {new Date(r.updatedAt).toLocaleDateString('en-US')}
                       </span>
                     </span>
                   </button>
                   <button
                     className="icon-btn !h-9 !w-9 text-red-500"
-                    aria-label="Hapus rute"
+                    aria-label="Delete route"
                     onClick={async () => {
-                      if (!confirm(`Hapus "${r.name}"?`)) return
+                      if (!confirm(`Delete "${r.name}"?`)) return
                       await db.routes.delete(r.id!)
                       void refresh()
                     }}
@@ -67,7 +67,7 @@ export default function SavedRoutes() {
                 </div>
               ))
             ) : (
-              <p className="py-8 text-center text-sm text-slate-500">Belum ada rute tersimpan.</p>
+              <p className="py-8 text-center text-sm text-slate-500">No saved routes yet.</p>
             )}
         </div>
       </div>

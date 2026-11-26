@@ -122,22 +122,22 @@ function RecordInner() {
   const gpsOk = rec.gps && rec.gps.acc <= 30
 
   const finish = async () => {
-    if (!confirm('Selesai dan simpan aktivitas?')) return
+    if (!confirm('Finish and save this activity?')) return
     setFinishing(true)
     const id = await rec.finish()
     setFinishing(false)
     if (id != null) setView('workout', id)
     else {
-      showToast('Aktivitas terlalu pendek, tidak disimpan')
+      showToast('Too short, not saved')
       setView('home')
     }
   }
 
   const banner = useMemo(() => {
     if (rec.gpsError) return { cls: 'bg-red-600', text: rec.gpsError }
-    if (rec.status === 'paused') return { cls: 'bg-slate-950 dark:bg-white dark:text-slate-950', text: 'Dijeda' }
-    if (rec.status === 'recording' && rec.autoPaused) return { cls: 'bg-slate-950 dark:bg-white dark:text-slate-950', text: 'Auto-pause — mulai bergerak untuk melanjutkan' }
-    if (offRoute) return { cls: 'bg-red-600', text: `Keluar rute ±${Math.round(progress!.dist)} m` }
+    if (rec.status === 'paused') return { cls: 'bg-slate-950 dark:bg-white dark:text-slate-950', text: 'Paused' }
+    if (rec.status === 'recording' && rec.autoPaused) return { cls: 'bg-slate-950 dark:bg-white dark:text-slate-950', text: 'Auto-paused, start moving to resume' }
+    if (offRoute) return { cls: 'bg-red-600', text: `Off route ±${Math.round(progress!.dist)} m` }
     return null
   }, [rec.gpsError, rec.status, rec.autoPaused, offRoute, progress])
 
@@ -145,15 +145,15 @@ function RecordInner() {
     <>
       {/* Top bar */}
       <div className="fixed inset-x-0 top-0 z-30 flex items-center gap-2 p-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <button className="glass flex h-11 w-11 items-center justify-center rounded-2xl" onClick={() => setView('home')} aria-label="Kembali">
+        <button className="glass flex h-11 w-11 items-center justify-center rounded-2xl" onClick={() => setView('home')} aria-label="Back">
           <ArrowLeft size={20} />
         </button>
         <div className="glass flex h-11 items-center gap-2 rounded-2xl px-3 text-xs font-semibold">
           <span className={`h-2.5 w-2.5 rounded-full ${gpsOk ? 'bg-emerald-500' : rec.gps ? 'bg-amber-500' : 'animate-pulse bg-slate-400'}`} />
-          {rec.gps ? `GPS ±${Math.round(rec.gps.acc)} m` : 'Mencari GPS…'}
+          {rec.gps ? `GPS ±${Math.round(rec.gps.acc)} m` : 'Finding GPS…'}
         </div>
         <div className="flex-1" />
-        <button className={`glass flex h-11 w-11 items-center justify-center rounded-2xl ${follow ? 'text-brand-600' : ''}`} onClick={() => setFollow(true)} aria-label="Ikuti posisi">
+        <button className={`glass flex h-11 w-11 items-center justify-center rounded-2xl ${follow ? 'text-brand-600' : ''}`} onClick={() => setFollow(true)} aria-label="Follow position">
           <Crosshair size={20} />
         </button>
       </div>
@@ -172,18 +172,18 @@ function RecordInner() {
                   className={`flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold ${rec.type === t ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950' : 'text-slate-500'}`}
                 >
                   {t === 'run' ? <Footprints size={18} /> : <Mountain size={18} />}
-                  {t === 'run' ? 'Lari' : 'Trail / Hiking'}
+                  {t === 'run' ? 'Run' : 'Trail / Hiking'}
                 </button>
               ))}
             </div>
             <label className="flex items-center justify-between text-sm">
-              Auto-pause saat berhenti
+              Auto-pause when stopped
               <input type="checkbox" checked={rec.autoPause} onChange={(e) => rec.setAutoPause(e.target.checked)} className="h-5 w-5 accent-teal-600" />
             </label>
-            {hasRoute && <p className="text-xs text-slate-500">Rute rencana ({km(stats.distance)} km) akan ditampilkan sebagai panduan.</p>}
+            {hasRoute && <p className="text-xs text-slate-500">Your planned route ({km(stats.distance)} km) will be shown as a guide.</p>}
             {!isNative && (
               <p className="border-l-2 border-slate-300 pl-2 text-[11px] leading-snug text-slate-500 dark:border-slate-700">
-                Versi web: rekaman berhenti jika layar mati. Pakai aplikasi Android (APK) untuk merekam di saku.
+                Web version: recording stops when the screen turns off. Use the Android app to record with the phone in your pocket.
               </p>
             )}
             <button
@@ -191,9 +191,9 @@ function RecordInner() {
               onClick={rec.start}
               disabled={!rec.gps}
             >
-              MULAI
+              START
             </button>
-            {!rec.gps && <p className="-mt-1 text-center text-xs text-slate-500">Menunggu sinyal GPS…</p>}
+            {!rec.gps && <p className="-mt-1 text-center text-xs text-slate-500">Waiting for GPS…</p>}
           </div>
         ) : (
           <div className="flex flex-col gap-3">
@@ -202,33 +202,33 @@ function RecordInner() {
               <div className="label mt-1">kilometer</div>
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
-              <Metric label="Waktu" value={clock(elapsed)} />
-              <Metric label="Pace sekarang" value={formatPace(rec.currentPace ?? NaN)} />
-              <Metric label="Pace rata-rata" value={formatPace(avgPace ?? NaN)} />
+              <Metric label="Time" value={clock(elapsed)} />
+              <Metric label="Current pace" value={formatPace(rec.currentPace ?? NaN)} />
+              <Metric label="Avg pace" value={formatPace(avgPace ?? NaN)} />
             </div>
             <div className="flex justify-between border-t border-slate-200 pt-2 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
-              <span>{lastSplit ? `Km ${lastSplit.km}: ${formatPace(lastSplit.time / (lastSplit.distance / 1000))}/km` : 'Split km pertama…'}</span>
-              {remaining != null && <span>Sisa {km(remaining)} km</span>}
+              <span>{lastSplit ? `Km ${lastSplit.km}: ${formatPace(lastSplit.time / (lastSplit.distance / 1000))}/km` : 'First split…'}</span>
+              {remaining != null && <span>{km(remaining)} km left</span>}
             </div>
             {hasRoute && <ElevationChart stats={stats} height={44} compact progress={progress?.d ?? null} />}
             <div className="flex items-center justify-center gap-5 pt-1">
               {rec.status === 'recording' ? (
-                <button className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-950 text-white shadow-lg active:scale-95 dark:bg-white dark:text-slate-950" onClick={rec.pause} aria-label="Jeda">
+                <button className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-950 text-white shadow-lg active:scale-95 dark:bg-white dark:text-slate-950" onClick={rec.pause} aria-label="Pause">
                   <Pause size={34} fill="currentColor" />
                 </button>
               ) : (
                 <>
-                  <button className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg active:scale-95" onClick={rec.resume} aria-label="Lanjutkan">
+                  <button className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg active:scale-95" onClick={rec.resume} aria-label="Resume">
                     <Play size={34} fill="currentColor" className="ml-1" />
                   </button>
                   <button
                     className="flex h-20 w-20 flex-col items-center justify-center rounded-full border-2 border-slate-950 text-xs font-bold text-slate-950 dark:border-white dark:text-white active:scale-95 disabled:opacity-60"
                     onClick={finish}
                     disabled={finishing}
-                    aria-label="Selesai"
+                    aria-label="Finish"
                   >
                     <Flag size={26} />
-                    {finishing ? '…' : 'Selesai'}
+                    {finishing ? '…' : 'Finish'}
                   </button>
                 </>
               )}

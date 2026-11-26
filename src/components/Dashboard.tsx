@@ -11,18 +11,17 @@ import StravaCard from './StravaCard'
 
 const DAY = 24 * 3600 * 1000
 const WEEK = 7 * DAY
-const DAYS = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const GOAL_KEY = 'jejak:goal'
 
-const shortDate = (ms: number) => new Date(ms).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })
+const shortDate = (ms: number) => new Date(ms).toLocaleDateString('en-US', { day: 'numeric', month: 'short' })
 const avgPace = (time: number, dist: number) => formatPace(dist > 0 ? (time / dist) * 1000 : NaN)
 
 function greeting() {
   const h = new Date().getHours()
-  if (h < 11) return 'Selamat pagi'
-  if (h < 15) return 'Selamat siang'
-  if (h < 18) return 'Selamat sore'
-  return 'Selamat malam'
+  if (h < 12) return 'Good morning'
+  if (h < 18) return 'Good afternoon'
+  return 'Good evening'
 }
 
 function loadGoal() {
@@ -66,21 +65,21 @@ export default function Dashboard() {
     }
   }, [list])
 
-  if (!list || !data) return <Page><p className="py-20 text-center text-sm text-slate-500">Memuat…</p></Page>
+  if (!list || !data) return <Page><p className="py-20 text-center text-sm text-slate-500">Loading…</p></Page>
 
   return (
     <Page>
       <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-sm text-slate-500">{new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <p className="text-sm text-slate-500">{new Date().toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
           <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{greeting()}</h1>
         </div>
         <div className="flex gap-2">
           <button className="btn-ghost bg-white dark:bg-slate-950" onClick={() => setView('plan')}>
-            <MapIcon size={16} /> Rencanakan rute
+            <MapIcon size={16} /> Plan a route
           </button>
           <button className="btn-primary" onClick={() => setView('record')}>
-            <Play size={16} className="fill-current" /> Mulai lari
+            <Play size={16} className="fill-current" /> Start run
           </button>
         </div>
       </header>
@@ -141,8 +140,8 @@ function Empty() {
   return (
     <Card className="py-10 text-center">
       <Footprints size={32} className="mx-auto mb-3 text-brand-600" />
-      <h2 className="text-lg font-semibold">Belum ada lari</h2>
-      <p className="mx-auto mb-5 mt-1 max-w-sm text-sm text-slate-500">Rekam lari pertamamu, atau tarik riwayat dari Huawei Health lewat Strava.</p>
+      <h2 className="text-lg font-semibold">No runs yet</h2>
+      <p className="mx-auto mb-5 mt-1 max-w-sm text-sm text-slate-500">Record your first run, or pull your history from Huawei Health through Strava.</p>
       <div className="mx-auto max-w-sm">
         <StravaCard />
       </div>
@@ -156,10 +155,10 @@ function WeekCard({ className, week, today, days, thisWeek, lastWeek }: WeekProp
   const [hover, setHover] = useState<number | null>(null)
   const max = Math.max(1, ...days)
   const diff = thisWeek.distance - lastWeek.distance
-  const readout = hover != null ? `${DAYS[hover]}, ${shortDate(week + hover * DAY)} · ${days[hover].toFixed(2)} km` : `Minggu lalu ${km(lastWeek.distance, 1)} km`
+  const readout = hover != null ? `${DAYS[hover]}, ${shortDate(week + hover * DAY)} · ${days[hover].toFixed(2)} km` : `Last week ${km(lastWeek.distance, 1)} km`
 
   return (
-    <Card title="Minggu ini" right={readout} className={className}>
+    <Card title="This week" right={readout} className={className}>
       <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
         <div>
           <div className="num text-6xl font-semibold leading-none">
@@ -169,15 +168,15 @@ function WeekCard({ className, week, today, days, thisWeek, lastWeek }: WeekProp
           {lastWeek.distance > 0 && (
             <div className={`mt-1 text-xs font-medium ${diff >= 0 ? 'text-brand-600' : 'text-slate-500'}`}>
               {diff >= 0 ? '+' : '−'}
-              {km(Math.abs(diff), 1)} km dari minggu lalu
+              {km(Math.abs(diff), 1)} km vs last week
             </div>
           )}
         </div>
         <div className="grid w-full grid-cols-4 gap-3 sm:w-auto sm:flex-1">
-          <Stat label="Lari" value={String(thisWeek.count)} />
-          <Stat label="Waktu" value={clock(thisWeek.time)} />
+          <Stat label="Runs" value={String(thisWeek.count)} />
+          <Stat label="Time" value={clock(thisWeek.time)} />
           <Stat label="Pace" value={avgPace(thisWeek.time, thisWeek.distance)} />
-          <Stat label="Naik" value={`${Math.round(thisWeek.ascent)} m`} />
+          <Stat label="Climb" value={`${Math.round(thisWeek.ascent)} m`} />
         </div>
       </div>
 
@@ -223,10 +222,10 @@ function GoalCard({ km: done }: { km: number }) {
 
   return (
     <Card
-      title="Target mingguan"
+      title="Weekly goal"
       right={
         <button className="flex items-center gap-1 hover:text-slate-900 dark:hover:text-white" onClick={() => setEditing(true)}>
-          <Pencil size={12} /> Ubah
+          <Pencil size={12} /> Edit
         </button>
       }
     >
@@ -255,7 +254,7 @@ function GoalCard({ km: done }: { km: number }) {
               {done.toFixed(1)} <span className="text-lg text-slate-500">/ {goal} km</span>
             </div>
           )}
-          <p className="mt-1 text-sm text-slate-500">{done >= goal ? 'Target tercapai!' : `Sisa ${(goal - done).toFixed(1)} km lagi`}</p>
+          <p className="mt-1 text-sm text-slate-500">{done >= goal ? 'Goal reached!' : `${(goal - done).toFixed(1)} km to go`}</p>
         </div>
       </div>
     </Card>
@@ -269,12 +268,12 @@ function TrendCard({ className, weeks }: { className?: string; weeks: { start: n
   const h = hover != null ? weeks[hover] : null
 
   return (
-    <Card title="12 minggu terakhir" right={h ? `${shortDate(h.start)} – ${shortDate(h.start + 6 * DAY)} · ${h.km.toFixed(1)} km` : `Rata-rata ${avg.toFixed(1)} km/minggu`} className={className}>
+    <Card title="Last 12 weeks" right={h ? `${shortDate(h.start)} – ${shortDate(h.start + 6 * DAY)} · ${h.km.toFixed(1)} km` : `Avg ${avg.toFixed(1)} km/week`} className={className}>
       <div className="relative h-40" onMouseLeave={() => setHover(null)}>
         <div className="absolute inset-x-0 border-t border-dashed border-slate-300 dark:border-slate-700" style={{ bottom: `${(avg / max) * 100}%` }} />
         <div className="absolute inset-0 grid grid-cols-12 items-end gap-1.5">
           {weeks.map((w, i) => (
-            <button key={w.start} className="flex h-full items-end" onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onClick={() => setHover(i)} aria-label={`Minggu ${shortDate(w.start)}: ${w.km.toFixed(1)} km`}>
+            <button key={w.start} className="flex h-full items-end" onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onClick={() => setHover(i)} aria-label={`Week of ${shortDate(w.start)}: ${w.km.toFixed(1)} km`}>
               <div className={`w-full rounded-t ${i === weeks.length - 1 || hover === i ? 'bg-brand-600' : 'bg-brand-100 dark:bg-brand-900'}`} style={{ height: w.km > 0 ? `${Math.max(3, (w.km / max) * 100)}%` : 2 }} />
             </button>
           ))}
@@ -282,7 +281,7 @@ function TrendCard({ className, weeks }: { className?: string; weeks: { start: n
       </div>
       <div className="mt-1 flex justify-between text-[11px] text-slate-500">
         <span>{shortDate(weeks[0].start)}</span>
-        <span>Minggu ini</span>
+        <span>This week</span>
       </div>
     </Card>
   )
@@ -292,8 +291,8 @@ function PrCard({ pr }: { pr: ReturnType<typeof personalRecords> }) {
   const setView = useUi((s) => s.setView)
   const rows = BEST_DISTANCES.filter((b) => b.m >= 1000 && pr.best[b.m])
   return (
-    <Card title="Rekor pribadi">
-      {rows.length === 0 && !pr.longest && <p className="text-sm text-slate-500">Belum ada rekor.</p>}
+    <Card title="Personal records">
+      {rows.length === 0 && !pr.longest && <p className="text-sm text-slate-500">No records yet.</p>}
       <div className="divide-y divide-slate-100 dark:divide-slate-800">
         {rows.map((b) => {
           const r = pr.best[b.m]
@@ -309,7 +308,7 @@ function PrCard({ pr }: { pr: ReturnType<typeof personalRecords> }) {
         })}
         {pr.longest && (
           <button onClick={() => setView('workout', pr.longest!.workoutId)} className="flex w-full items-center justify-between py-2 text-left">
-            <span className="text-sm font-medium">Terjauh</span>
+            <span className="text-sm font-medium">Longest</span>
             <span className="num text-lg font-semibold">{km(pr.longest.value)} km</span>
           </button>
         )}
@@ -344,10 +343,10 @@ function RecentCard({ className, list }: { className?: string; list: Workout[] }
   const setView = useUi((s) => s.setView)
   return (
     <Card
-      title="Lari terakhir"
+      title="Recent runs"
       right={
         <button className="flex items-center hover:text-slate-900 dark:hover:text-white" onClick={() => setView('history')}>
-          Lihat semua <ChevronRight size={14} />
+          See all <ChevronRight size={14} />
         </button>
       }
       className={className}
@@ -360,7 +359,7 @@ function RecentCard({ className, list }: { className?: string; list: Workout[] }
               <div className="truncate font-semibold">{w.name}</div>
               <div className="flex items-center gap-1.5 text-xs text-slate-500">
                 {w.type === 'trail' ? <Mountain size={12} /> : <Footprints size={12} />}
-                {new Date(w.startedAt).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' })}
+                {new Date(w.startedAt).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' })}
                 {w.source === 'strava' && <span className="rounded px-1 text-[9px] font-bold uppercase text-white" style={{ background: '#FC4C02' }}>Strava</span>}
               </div>
             </div>
@@ -368,7 +367,7 @@ function RecentCard({ className, list }: { className?: string; list: Workout[] }
               <Stat label="km" value={km(w.distance)} />
               <Stat label="pace" value={avgPace(w.movingTime, w.distance)} />
               <div className="hidden sm:block">
-                <Stat label="waktu" value={clock(w.movingTime)} />
+                <Stat label="time" value={clock(w.movingTime)} />
               </div>
             </div>
           </button>
@@ -389,7 +388,7 @@ function CalendarCard({ list, today }: { list: Workout[]; today: number }) {
   const level = (d: number) => (d <= 0 ? 0 : d < 3 ? 1 : d < 6 ? 2 : d < 10 ? 3 : 4)
 
   return (
-    <Card title="Kalender lari" right={hover != null ? `${shortDate(from + hover * DAY)} · ${days[hover].toFixed(1)} km` : `${activeDays} hari aktif`}>
+    <Card title="Run calendar" right={hover != null ? `${shortDate(from + hover * DAY)} · ${days[hover].toFixed(1)} km` : `${activeDays} active days`}>
       <div className="grid grid-flow-col grid-rows-7 gap-[3px]" onMouseLeave={() => setHover(null)}>
         {days.map((d, i) => {
           const future = from + i * DAY > today

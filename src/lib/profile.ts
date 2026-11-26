@@ -178,7 +178,7 @@ export function gradeColor(g: number): string {
 export const GRADE_LEGEND = [
   { c: '#1d4ed8', l: '≤ -12%' },
   { c: '#0ea5e9', l: '-6%' },
-  { c: '#10b981', l: 'datar' },
+  { c: '#10b981', l: 'flat' },
   { c: '#eab308', l: '3%' },
   { c: '#f97316', l: '6%' },
   { c: '#ef4444', l: '10%' },

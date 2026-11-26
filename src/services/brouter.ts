@@ -21,7 +21,7 @@ export async function fetchSegment(a: LngLat, b: LngLat, activity: Activity, sig
   if (!res.ok) throw new Error(`BRouter ${res.status}`)
   const json = await res.json()
   const geom = json?.features?.[0]?.geometry
-  if (!geom || geom.type !== 'LineString') throw new Error('Rute tidak ditemukan')
+  if (!geom || geom.type !== 'LineString') throw new Error('No route found')
   const coords: Coord[] = (geom.coordinates as number[][]).map((c) => [c[0], c[1], c.length > 2 ? c[2] : null])
   cache.set(key, coords)
   return coords

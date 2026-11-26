@@ -33,8 +33,8 @@ export async function watchLocation(onFix: (f: Fix) => void, onError: (msg: stri
     }
     const id = await BackgroundGeolocation.addWatcher(
       {
-        backgroundTitle: 'Jejak sedang merekam',
-        backgroundMessage: 'Aktivitas direkam walau layar mati. Tap untuk membuka.',
+        backgroundTitle: 'Jejak is recording',
+        backgroundMessage: 'Recording keeps going with the screen off. Tap to open.',
         requestPermissions: true,
         stale: false,
         distanceFilter: 0,
@@ -42,8 +42,8 @@ export async function watchLocation(onFix: (f: Fix) => void, onError: (msg: stri
       (loc, err) => {
         if (err) {
           if (err.code === 'NOT_AUTHORIZED') {
-            onError('Izin lokasi ditolak. Buka pengaturan dan izinkan lokasi untuk Jejak.')
-            if (confirm('Jejak butuh izin lokasi untuk merekam. Buka pengaturan?')) void BackgroundGeolocation.openSettings()
+            onError('Location permission denied. Allow location for Jejak in settings.')
+            if (confirm('Jejak needs location access to record. Open settings?')) void BackgroundGeolocation.openSettings()
           } else onError(err.message)
           return
         }
@@ -63,7 +63,7 @@ export async function watchLocation(onFix: (f: Fix) => void, onError: (msg: stri
   }
 
   if (!navigator.geolocation) {
-    onError('Perangkat tidak mendukung GPS')
+    onError('This device has no GPS')
     return () => {}
   }
   const id = navigator.geolocation.watchPosition(
@@ -71,7 +71,7 @@ export async function watchLocation(onFix: (f: Fix) => void, onError: (msg: stri
       const c = pos.coords
       onFix({ lng: c.longitude, lat: c.latitude, acc: c.accuracy, ele: c.altitude, speed: c.speed, heading: c.heading, t: pos.timestamp })
     },
-    (err) => onError(err.code === 1 ? 'Izin lokasi ditolak' : 'Sinyal GPS tidak tersedia'),
+    (err) => onError(err.code === 1 ? 'Location permission denied' : 'No GPS signal'),
     { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 },
   )
   return () => navigator.geolocation.clearWatch(id)

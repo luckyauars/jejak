@@ -123,10 +123,10 @@ export const useRecorder = create<RecState>((set, get) => {
     const s = get()
     const sum = summarize(s.points)
     const d = new Date(s.startedAt)
-    const part = d.getHours() < 11 ? 'Pagi' : d.getHours() < 15 ? 'Siang' : d.getHours() < 18 ? 'Sore' : 'Malam'
+    const part = d.getHours() < 11 ? 'Morning' : d.getHours() < 18 ? 'Afternoon' : 'Evening'
     return {
       id: s.workoutId,
-      name: `${s.type === 'run' ? 'Lari' : 'Trail'} ${part}`,
+      name: `${part} ${s.type === 'run' ? 'Run' : 'Trail'}`,
       type: s.type,
       startedAt: s.startedAt,
       endedAt: s.points[s.points.length - 1]?.t ?? Date.now(),
@@ -179,7 +179,7 @@ export const useRecorder = create<RecState>((set, get) => {
         stopWatch = await watchLocation(onFix, (gpsError) => set({ gpsError }))
       } catch (e) {
         stopWatch = null
-        set({ gpsError: e instanceof Error ? e.message : 'GPS gagal dimulai' })
+        set({ gpsError: e instanceof Error ? e.message : 'Could not start GPS' })
       }
     },
     stopGps: () => {

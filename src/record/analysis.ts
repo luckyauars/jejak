@@ -3,7 +3,7 @@ import type { ActivitySplit, RecPoint } from '../types'
 export const BEST_DISTANCES = [
   { m: 400, label: '400 m' },
   { m: 1000, label: '1K' },
-  { m: 1609, label: '1 mil' },
+  { m: 1609, label: '1 mi' },
   { m: 5000, label: '5K' },
   { m: 10000, label: '10K' },
   { m: 21097, label: 'Half' },

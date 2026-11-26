@@ -41,7 +41,7 @@ export default function PaceChart({ pace, ele, avgPace, height = 150 }: Props) {
     return { total, x, yP, line, area, ticks, eMin, eMax }
   }, [pace, ele, w, h, pad.l, pad.t])
 
-  if (!g) return <div ref={wrap} className="text-center text-xs text-slate-500">Data pace belum cukup</div>
+  if (!g) return <div ref={wrap} className="text-center text-xs text-slate-500">Not enough pace data yet</div>
 
   const hp = hx != null ? pace.reduce((a, b) => (Math.abs(g.x(b.d) - hx) < Math.abs(g.x(a.d) - hx) ? b : a)) : null
 

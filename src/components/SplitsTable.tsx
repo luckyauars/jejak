@@ -9,9 +9,9 @@ export default function SplitsTable({ splits }: { splits: Split[] }) {
         <tr>
           <th className="py-1 text-left font-medium">Km</th>
           <th className="text-right font-medium">Pace</th>
-          <th className="text-right font-medium">Waktu</th>
-          <th className="text-right font-medium">Naik</th>
-          <th className="text-right font-medium">Turun</th>
+          <th className="text-right font-medium">Time</th>
+          <th className="text-right font-medium">Up</th>
+          <th className="text-right font-medium">Down</th>
         </tr>
       </thead>
       <tbody>

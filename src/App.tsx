@@ -29,7 +29,7 @@ async function recoverUnfinished() {
   if (!open.length) return
   const [w, ...stale] = open
   for (const s of stale) await db.workouts.update(s.id!, { inProgress: undefined })
-  if (confirm(`Ada rekaman "${w.name}" yang belum selesai (${(w.distance / 1000).toFixed(2)} km). Lanjutkan?`)) {
+  if (confirm(`"${w.name}" (${(w.distance / 1000).toFixed(2)} km) wasn't finished. Resume it?`)) {
     useRecorder.getState().recover(w)
     useUi.getState().setView('record')
   } else {

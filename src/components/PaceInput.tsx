@@ -19,11 +19,11 @@ export default function PaceInput() {
   return (
     <div className="flex items-center gap-2">
       <label className="text-xs text-slate-500 dark:text-slate-400">
-        Pace datar
-        <span className="block text-[10px] opacity-75">{activity === 'run' ? 'disesuaikan tanjakan (GAP)' : 'model Tobler'}</span>
+        Flat pace
+        <span className="block text-[10px] opacity-75">{activity === 'run' ? 'grade adjusted (GAP)' : 'Tobler model'}</span>
       </label>
       <div className="ml-auto flex items-center rounded-xl border border-slate-200 dark:border-slate-800">
-        <button className="h-9 w-9 text-lg" onClick={() => step(-5)} aria-label="Pace lebih cepat">
+        <button className="h-9 w-9 text-lg" onClick={() => step(-5)} aria-label="Faster pace">
           −
         </button>
         <input
@@ -33,9 +33,9 @@ export default function PaceInput() {
           onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
           inputMode="decimal"
           className="num w-14 bg-transparent text-center text-lg font-semibold outline-none"
-          aria-label="Pace menit per km"
+          aria-label="Pace in minutes per km"
         />
-        <button className="h-9 w-9 text-lg" onClick={() => step(5)} aria-label="Pace lebih lambat">
+        <button className="h-9 w-9 text-lg" onClick={() => step(5)} aria-label="Slower pace">
           +
         </button>
       </div>

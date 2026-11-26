@@ -34,7 +34,7 @@ export function formatDuration(sec: number): string {
   const h = Math.floor(sec / 3600)
   const m = Math.floor((sec % 3600) / 60)
   const s = Math.floor(sec % 60)
-  return h ? `${h}j ${String(m).padStart(2, '0')}m` : `${m}m ${String(s).padStart(2, '0')}d`
+  return h ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m ${String(s).padStart(2, '0')}s`
 }
 
 export function formatDistance(m: number): string {

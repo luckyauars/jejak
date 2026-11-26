@@ -36,7 +36,7 @@ export const useSync = create<SyncState>((set, get) => ({
     try {
       const r = await syncStrava()
       set({ status: 'idle', lastResult: r, version: get().version + 1 })
-      if (r.added) toast(`${r.added} lari baru dari Strava`)
+      if (r.added) toast(`${r.added} new runs from Strava`)
     } catch (e) {
       // a rate limit isn't a failure, whatever got imported is already saved
       set({ status: e instanceof RateLimitError ? 'idle' : 'error', message: errMsg(e), version: get().version + 1 })
@@ -48,13 +48,13 @@ export const useSync = create<SyncState>((set, get) => ({
     const cb = parseCallback(url)
     if (!cb) return
     if (!cb.code) {
-      set({ status: 'error', message: 'Izin Strava dibatalkan' })
+      set({ status: 'error', message: 'Strava access was cancelled' })
       return
     }
     try {
       await exchangeCode(cb.code)
       set({ connected: true, status: 'idle', message: null })
-      toast('Strava terhubung')
+      toast('Strava connected')
       await get().sync()
     } catch (e) {
       set({ status: 'error', message: errMsg(e) })

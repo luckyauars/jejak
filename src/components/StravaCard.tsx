@@ -7,20 +7,20 @@ import type { SyncResult } from '../services/stravaSync'
 const STRAVA = '#FC4C02'
 
 function ago(ms?: number) {
-  if (!ms) return 'belum pernah'
+  if (!ms) return 'never'
   const m = Math.round((Date.now() - ms) / 60000)
-  if (m < 1) return 'baru saja'
-  if (m < 60) return `${m} menit lalu`
-  if (m < 1440) return `${Math.round(m / 60)} jam lalu`
-  return new Date(ms).toLocaleDateString('id-ID')
+  if (m < 1) return 'just now'
+  if (m < 60) return `${m} min ago`
+  if (m < 1440) return `${Math.round(m / 60)} h ago`
+  return new Date(ms).toLocaleDateString('en-US')
 }
 
 function statusText(status: string, message: string | null, lastCheck?: number, r?: SyncResult | null) {
-  if (status === 'syncing') return 'Menyinkronkan…'
+  if (status === 'syncing') return 'Syncing…'
   if (message) return message
-  let text = `Sinkron ${ago(lastCheck)}`
-  if (r) text += ` · ${r.added} lari baru`
-  if (r?.skipped) text += `, ${r.skipped} tanpa GPS dilewati`
+  let text = `Synced ${ago(lastCheck)}`
+  if (r) text += ` · ${r.added} new`
+  if (r?.skipped) text += `, ${r.skipped} without GPS skipped`
   return text
 }
 
@@ -40,17 +40,17 @@ export default function StravaCard() {
             <div className="truncate text-sm font-semibold">Strava{auth?.athlete ? ` · ${auth.athlete}` : ''}</div>
             <div className="truncate text-xs text-slate-500">{statusText(status, message, auth?.lastCheck, lastResult)}</div>
           </div>
-          <button className="icon-btn !h-9 !w-9" disabled={status === 'syncing'} onClick={() => void sync()} aria-label="Sinkron sekarang">
+          <button className="icon-btn !h-9 !w-9" disabled={status === 'syncing'} onClick={() => void sync()} aria-label="Sync now">
             <RefreshCw size={16} className={status === 'syncing' ? 'animate-spin' : ''} />
           </button>
           <button
             className="icon-btn !h-9 !w-9 text-slate-500"
             onClick={async () => {
-              if (!confirm('Putuskan Strava? Lari yang sudah diimpor tetap tersimpan.')) return
+              if (!confirm('Disconnect Strava? Imported runs stay.')) return
               await disconnect()
               refresh()
             }}
-            aria-label="Putuskan Strava"
+            aria-label="Disconnect Strava"
           >
             <Unlink size={16} />
           </button>
@@ -62,34 +62,34 @@ export default function StravaCard() {
   if (!open) {
     return (
       <button className="btn-ghost w-full" onClick={() => setOpen(true)}>
-        <Link2 size={16} style={{ color: STRAVA }} /> Ambil lari dari Huawei Health (via Strava)
+        <Link2 size={16} style={{ color: STRAVA }} /> Import runs from Huawei Health (via Strava)
       </button>
     )
   }
 
   return (
     <section className="flex flex-col gap-2 rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-800">
-      <div className="font-semibold">Hubungkan Strava</div>
+      <div className="font-semibold">Connect Strava</div>
       <ol className="list-decimal space-y-1 pl-5 text-xs text-slate-600 dark:text-slate-400">
-        <li>Pastikan Huawei Health sudah tersambung ke Strava (Huawei Health → Saya → Bagikan data).</li>
+        <li>Make sure Huawei Health is linked to Strava (in its data sharing settings).</li>
         <li>
-          Buka{' '}
+          Go to{' '}
           <a href="https://www.strava.com/settings/api" target="_blank" rel="noreferrer" className="font-medium underline">
             strava.com/settings/api
           </a>{' '}
-          dan buat aplikasi. Isi <b>Authorization Callback Domain</b> dengan <code>localhost</code>.
+          and create an app. Set <b>Authorization Callback Domain</b> to <code>localhost</code>.
         </li>
-        <li>Salin Client ID dan Client Secret ke sini. Keduanya hanya disimpan di perangkat ini.</li>
+        <li>Paste the Client ID and Client Secret here. They're only stored on this device.</li>
       </ol>
       <input value={id} onChange={(e) => setId(e.target.value)} inputMode="numeric" placeholder="Client ID" className="rounded-lg border border-slate-200 bg-transparent px-3 py-2 outline-none dark:border-slate-800" />
       <input value={secret} onChange={(e) => setSecret(e.target.value)} type="password" placeholder="Client Secret" className="rounded-lg border border-slate-200 bg-transparent px-3 py-2 outline-none dark:border-slate-800" />
       {message && status === 'error' && <p className="text-xs text-red-600 dark:text-red-400">{message}</p>}
       <div className="grid grid-cols-2 gap-2">
         <button className="btn-ghost" onClick={() => setOpen(false)}>
-          Batal
+          Cancel
         </button>
         <button className="btn text-white" style={{ background: STRAVA }} disabled={!id.trim() || !secret.trim()} onClick={() => void startAuth(id, secret)}>
-          Hubungkan
+          Connect
         </button>
       </div>
     </section>
