@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "apk": "pnpm build && cap sync android && cd android && ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../jejak.apk"
+    "apk": "pnpm build && cap sync android && cd android && ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../jejak.apk",
+    "release": "./scripts/release.sh"
   },
   "dependencies": {
     "@capacitor-community/background-geolocation": "^1.3.1",

@@ -8,3 +8,7 @@ jejak.apk
 # Claude
 CLAUDE.md
 .claude/
+# Signing keys, never commit these
+*.jks
+*.keystore
+keystore.properties

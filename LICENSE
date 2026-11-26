@@ -1,0 +1,38 @@
+Jejak Source-Available License
+
+Copyright (c) 2026 luckyauars. All rights reserved.
+
+The source code of Jejak is public so people can read it, learn from it and
+suggest improvements. It is not released under an open source license.
+
+You MAY:
+
+  - read and study the code
+  - build and run it on your own devices for personal, non-commercial use
+  - make changes for your own personal use
+  - open issues and send pull requests to this repository
+
+You may NOT, without written permission from the copyright holder:
+
+  - publish this app, or any app built from this code or a modified version
+    of it, on Google Play, the App Store, or any other app store or download site
+  - redistribute the source code or compiled builds (APK, AAB, web builds)
+  - sell it, or use it in a commercial product or service
+  - use the name "Jejak" or its logo and icons for another app or service
+
+The only official builds are the ones published by the copyright holder on
+https://github.com/luckyauars/jejak/releases and on the copyright holder's own
+store listings. Any other copy is unofficial and not authorized.
+
+By sending a pull request you agree that your contribution may be used in
+Jejak under this license.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+For permission requests, open an issue at https://github.com/luckyauars/jejak.

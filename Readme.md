@@ -10,6 +10,14 @@ I built this because I wanted one place to plan a route before a run and look ba
   <img src="docs/dashboard-mobile.png" width="300" alt="Dashboard on mobile">
 </p>
 
+## Download
+
+**[Download the latest APK](https://github.com/luckyauars/jejak/releases/latest/download/jejak.apk)** (Android 7+)
+
+Open the file on your phone and allow installing from your browser when asked. Older versions are on the [releases page](https://github.com/luckyauars/jejak/releases).
+
+Only download Jejak from this repo or my own store listing. Any other copy isn't mine.
+
 ## What it does
 
 **Dashboard**
@@ -71,6 +79,8 @@ pnpm apk
 
 The APK ends up at `./jejak.apk`. Install it on your phone and allow location access ("Allow all the time" if you want recording with the screen off).
 
+This is a debug build for your own device. It's signed with a different key than the official release, so it can't update or replace the official app.
+
 ## Connecting Huawei Health
 
 Jejak can't talk to Huawei Health directly. Huawei's Health Kit needs developer approval and a server. Strava doesn't, and Huawei Health can already sync to it.
@@ -105,6 +115,12 @@ src/
 ## Privacy
 
 Routes and runs are stored in your browser or on your phone, nowhere else. Nothing is uploaded unless you share a route link yourself. The web version and the phone app keep separate data.
+
+## License
+
+Jejak is **source-available, not open source**. You can read the code, learn from it, and build it for your own personal use. You can't publish it (or a modified copy) on Play Store or any other store, redistribute it, or use the Jejak name and icon without my permission. See [LICENSE](LICENSE) for the full terms.
+
+Found a bug or have an idea? Issues and pull requests are welcome.
 
 ## Credits
 
