@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+*.local
+jejak.apk
+*.tsbuildinfo
+
+# Claude
+CLAUDE.md
+.claude/

@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter-tight/wght.css";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+
+/* Monochrome theme with one accent (electric blue). Neutral grays, no glass effects. */
+@theme {
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-num: "Barlow Condensed", "Inter Tight Variable", ui-sans-serif, sans-serif;
+
+  --color-brand-50: #eef1ff;
+  --color-brand-100: #dce3ff;
+  --color-brand-500: #3d63ff;
+  --color-brand-600: #2451ff;
+  --color-brand-700: #1a3fe0;
+  --color-brand-900: #0d1f73;
+
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f2f2f2;
+  --color-slate-200: #e4e4e4;
+  --color-slate-300: #cfcfcf;
+  --color-slate-400: #a3a3a3;
+  --color-slate-500: #737373;
+  --color-slate-600: #525252;
+  --color-slate-700: #3a3a3a;
+  --color-slate-800: #262626;
+  --color-slate-900: #171717;
+  --color-slate-950: #0a0a0a;
+
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.875rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: #f2f2f2;
+  color: #0a0a0a;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #0a0a0a;
+    color: #fafafa;
+  }
+}
+
+/* Big numbers: condensed, tabular */
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+@utility glass {
+  @apply border border-slate-200 bg-white text-slate-950 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_8px_24px_-12px_rgb(0_0_0/0.18)] dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50;
+}
+@utility label {
+  @apply text-[10px] font-medium uppercase tracking-[0.08em] text-slate-500;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-35;
+}
+@utility btn-ghost {
+  @apply btn border border-slate-200 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white hover:bg-brand-700;
+}
+@utility icon-btn {
+  @apply flex h-11 w-11 items-center justify-center rounded-xl transition hover:bg-slate-100 active:scale-95 disabled:pointer-events-none disabled:opacity-30 dark:hover:bg-slate-900;
+}
+.on.icon-btn {
+  background-color: var(--color-slate-950);
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  .on.icon-btn {
+    background-color: #fff;
+    color: #000;
+  }
+}
+
+/* Waypoint markers */
+.wp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  font: 600 11px/1 var(--font-sans);
+  color: #fff;
+  touch-action: none;
+}
+.wp-start,
+.wp-end {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid #fff;
+}
+.wp-start {
+  background: #0a0a0a;
+  border-radius: 9999px;
+}
+.wp-end {
+  background: #0a0a0a;
+  border-radius: 4px;
+}
+.wp-mid {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid #2451ff;
+}
+.wp-selected {
+  outline: 3px solid #2451ff;
+  outline-offset: 3px;
+}
+
+/* GPS position */
+.me {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #2451ff;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 0 rgb(36 81 255 / 0.5);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 14px rgb(36 81 255 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(36 81 255 / 0);
+  }
+}
+
+.maplibregl-ctrl-top-right {
+  top: max(env(safe-area-inset-top), 0px);
+  margin-top: 4.25rem;
+}
+.maplibregl-ctrl-group {
+  border-radius: 8px !important;
+}
+@media (max-width: 767px) {
+  .maplibregl-ctrl-bottom-left,
+  .maplibregl-ctrl-bottom-right {
+    bottom: var(--sheet-h, 120px);
+  }
+}
+@media (min-width: 768px) {
+  .maplibregl-ctrl-bottom-left {
+    left: 404px;
+  }
+}

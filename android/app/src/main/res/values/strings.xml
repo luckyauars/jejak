@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Jejak</string>
+    <string name="title_activity_main">Jejak</string>
+    <string name="package_name">com.jejak.route</string>
+    <string name="custom_url_scheme">com.jejak.route</string>
+    <string name="capacitor_background_geolocation_notification_channel_name">Rekam aktivitas</string>
+    <string name="capacitor_background_geolocation_notification_color">#0d9488</string>
+</resources>

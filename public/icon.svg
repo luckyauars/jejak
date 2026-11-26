@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 416" color="#0a0a0a">
+  <defs><clipPath id="jl-clip"><rect x="128" y="0" width="300" height="416"/></clipPath></defs>
+  <rect width="416" height="416" rx="80" fill="#ffffff"/>
+  <g transform="translate(208 208) scale(1.3) translate(-208.5 -208)"><g fill="none" stroke="currentColor" stroke-width="20">
+    <path d="M137.5 113V205A45 45 0 0 0 182.5 250.5H289"/>
+    <path d="M179 113V250.5"/>
+    <path clip-path="url(#jl-clip)" d="M108.0 248.0A86 86 0 0 0 182.5 291H289"/>
+  </g></g>
+</svg>
